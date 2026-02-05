@@ -89,7 +89,7 @@ currency needed to level after this.
 ### Soul Cost Multiplier
 The cost multiplier for the currency.
 
-### Example custom attribute tenebris.runes.json:
+### Example custom currency tenebris.runes.json:
 ```json
 {
   "soulID": "tenebris.runes",
