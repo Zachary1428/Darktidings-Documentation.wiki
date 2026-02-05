@@ -23,7 +23,7 @@ Key name, both the file and this must be the same. the ".1" is the index.
 The key name for each stat us right after the "darkrpg.", to which  
 each key name modifies that specific stat. Ex: "health", "stamina", etc.
 ### Aspect Type:
-The operation. It can be ADD / MULT / SUB.
+The operation. It can be ADD / MULTI / SUB.
 ### Aspect Power:
 The amount the aspect gives / multiplies / subtracts.
 
