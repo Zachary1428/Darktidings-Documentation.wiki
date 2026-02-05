@@ -51,9 +51,11 @@ The constraints of the attribute. 1 is always the minimum.
 Max value can go as far as you want it to be... Though... I'd advise against it.
 ### Aspects array
 The aspects that this attribute has. Each aspect listed will give you that aspect's  
-value * current attribute level.
+value * current attribute level. Do note that you can't repeat aspect names inside here.
 ### Soul Currency Array
-This Attribute's cost currency for the system to calculate the next cost.
+This Attribute's cost currency for the system to calculate the next cost.  
+Each attribute can have a different currency, or can have multiple currencies.  
+Meaning you can make some cool additional costs.
 ### Example custom attribute tenebris.megahealth.json:
 ```json
 {
