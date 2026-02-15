@@ -1,39 +1,57 @@
-#Aspects
+# Aspects
 
 ## What are they?
-Aspects are the core identity of an attribute. It is the binding stat that attributes use in order  
-to improve a stat. Aspects are engine specific so it's imperative that the naming is preserved and  
-are indexed with an identifier ".1" ".2" ".3" etc. Why? Because it keeps coherence for the mod  
-to utilize and bind with both Hytale's system and the mod's own systems.
+Aspects are the low-level stat modifiers used by Attributes and Status Effects.  
+You can think of them as "stat operations" with a key + operation + value.
 
-### Example darkrpg.health.1.json:
+The key naming convention matters a lot because other systems reference it directly.
+
+## Current schema
+Use this format:
+
+### Example `darkrpg.health.1.json`
 ```json
 {
   "tooltip": "aspect names are engine-specific. Try not to mess it up.",
   "aspectName": "darkrpg.health.1",
-  "aspectType": "ADD",
+  "operationType": "ADD",
   "aspectPower": 1.0
 }
 ```
-## Properties
-### Tooltip:
-Does nothing. Just a reminder from me to you.
-### Aspect Name:
-Key name, both the file and this must be the same. the ".1" is the index.  
-The key name for each stat us right after the "darkrpg.", to which  
-each key name modifies that specific stat. Ex: "health", "stamina", etc.
-### Aspect Type:
-The operation. It can be ADD / MULTI / SUB.
-### Aspect Power:
-The amount the aspect gives / multiplies / subtracts.
 
-### Example custom aspect darkrpg.mining.2.json:
+## Properties
+### `tooltip`
+Purely informational.
+
+### `aspectName`
+The key of this aspect. Keep it in sync with the file name if possible.
+
+### `operationType`
+The operation to apply. Valid values:
+- `ADD`
+- `SUB`
+- `MULTI`
+
+### `aspectPower`
+The amount used by the operation.
+
+## Validation / fallback behavior
+- Missing or bad fields are sanitized at load.
+- If another system references an aspect key that does not exist, the manager auto-creates one.
+- Auto-created aspects use:
+  - `operationType = ADD`
+  - `aspectPower = 0`
+  - generated tooltip text
+
+So the mod will not hard-crash from a missing aspect key.
+
+### Example custom aspect `darkrpg.mining.2.json`
 ```json
 {
-  "tooltip": "aspect names are engine-specific. Try not to mess it up.",
+  "tooltip": "Mining scaling tier 2",
   "aspectName": "darkrpg.mining.2",
-  "aspectType": "MULTI",
+  "operationType": "MULTI",
   "aspectPower": 0.0305
 }
 ```
-> Increases mining damage percentage by +0.305%
+> Adds about +3.05 percent mining multiplier from that aspect tier.
