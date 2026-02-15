@@ -1,19 +1,41 @@
 # Welcome to the Darktidings Documentation wiki!
-- Here you will get to see the base templates and examples of creating custom Aspects, Attributes, and Souls.
-- Each article will help explain how the mod system works and where to find them.
+- Here you will find the current templates and examples for Aspects, Attributes, Souls, Status Effects, Enchantments, and Mob data.
+- This is written to match what the mod is doing right now, not old schema.
 
 # Quick start folder directories
 ## For client / players
-1. Head to your %appdata% directory and go to Hytale.
-2. Inside Hytale, go to UserData/Mods.
-3. Place the mod in there.
-4. Launch your chosen save with the mod enabled once.
-5. Head back inside your Hytale folder and go to Saves/SaveName/mods
-6. You should be able to see the mod folder generated.
+1. Head to `%appdata%` and open `Hytale`.
+2. Go to `UserData/Mods`.
+3. Drop the mod in there.
+4. Launch your save once with the mod enabled.
+5. Go back to your Hytale folder and open `Saves/<SaveName>/mods`.
+6. You should now see the generated Darktidings data folder.
 
 ## For server owners
-1. Navigate to your server folder.
-2. Your mods folder where the plugin should be.
-3. If the server has not yet launched with the plugin, do so now.
-4. The mod should have generated the files for the mod to use.
+1. Open your server folder.
+2. Put the mod in your server `mods` folder.
+3. Start the server once.
+4. The mod will generate all needed definition folders/files.
+
+# System load order (important)
+1. Aspects
+2. Souls
+3. Attributes
+4. Status Effects
+5. Enchantments
+6. Resolver
+
+If your definitions look off after edits, use:
+
+`/DRPGAdmin reloaddefs`
+
+That reloads all definition files and prints a summary.
+
+# Wiki pages
+- [Aspects and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Aspects-and-the-system)
+- [Attributes and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Attributes-and-the-system)
+- [Soul Currencies and Costs](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Soul-Currencies-and-Costs)
+- [Status Effects and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Status-Effects-and-the-system)
+- [Enchantments and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Enchantments-and-the-system)
+- [Mobs and their systems](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Mobs-and-their-systems)
 
