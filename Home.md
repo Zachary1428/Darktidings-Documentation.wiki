@@ -31,6 +31,23 @@ If your definitions look off after edits, use:
 
 That reloads all definition files and prints a summary.
 
+# Tooltips (the hover saga is now real)
+There are now two tooltip paths, and both are intentional:
+
+1. **Custom page tooltip** (`/DRPGTooltip`)
+   - Uses the Darktide custom UI panel.
+   - Good for explicit debugging/inspection.
+2. **Native inventory tooltip** (DynamicTooltipsLib integration)
+   - Shows enchantment lines directly when hovering items in real inventory UI.
+   - This is the one that feels "normal" to players.
+
+Dependency note (important, learned the hard way):
+- Plugin IDs in `manifest.json` must be `group:name`, not dotted package names.
+- Correct optional key is:
+  - `org.herolias:DynamicTooltipsLib`
+
+If you use `org.herolias.DynamicTooltipsLib`, Hytale will throw codec decode errors and politely ruin your day.
+
 # Presets (file-oriented)
 Preset source-of-truth is folder based:
 
@@ -72,6 +89,7 @@ Auto example:
 - [Enchantments and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Enchantments-and-the-system)
 - [Mobs and their systems](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Mobs-and-their-systems)
 - [Presets and config loading](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Presets-and-config-loading)
+- [Tooltips and UI flow](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Tooltips-and-UI-flow)
 
 # Admin commands
 - `/DRPGAdmin reloaddefs`
@@ -80,6 +98,7 @@ Auto example:
 - `/DRPGAdmin applystatuseffect <player> <effect> <power>`
 - `/DRPGAdmin applyheldenchant <player> <enchantment> <power>`
 - `/DRPGAdmin removeheldenchant <player> <enchantment>`
+- `/DRPGTooltip` (opens custom item tooltip page)
 - `/DRPGAdmin currency <player> <soulkey> <amount>` (set)
 - `/DRPGAdmin addcurrency <player> <soulkey> <amount>`
 - `/DRPGAdmin removecurrency <player> <soulkey> <amount>`

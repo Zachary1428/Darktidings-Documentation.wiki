@@ -90,6 +90,24 @@ This keeps enchant progression meaningful and fair relative to each preset profi
 3. Enchantment effects map into status runtimes.
 4. Status system applies final stat/effect behavior.
 
+## Native tooltip integration (inventory hover)
+Enchantments now integrate with DynamicTooltipsLib so players see enchant lines in native inventory hover tooltips.
+
+Current provider:
+- id: `darktide:enchantments`
+- source metadata: `darkrpg.enchantments`
+- output lines:
+  - `Enchantments:`
+  - `- <Display Name> Lv.<Power>`
+
+This provider is optional-runtime:
+- If DynamicTooltipsLib is installed and enabled, it registers automatically.
+- If not present, enchantments still function normally (you just lose the native hover lines).
+
+Manifest key reminder:
+- use `org.herolias:DynamicTooltipsLib`
+- do not use dotted `org.herolias.DynamicTooltipsLib`
+
 ## Enchantment table UI
 UI shows:
 - Current level and next level
