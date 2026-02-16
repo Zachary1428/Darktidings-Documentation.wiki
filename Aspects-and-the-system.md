@@ -6,6 +6,36 @@ You can think of them as "stat operations" with a key + operation + value.
 
 The key naming convention matters a lot because other systems reference it directly.
 
+## Key format is strict
+Use:
+
+`darkrpg.<statname>.<identifier>`
+
+Valid statname examples:
+- `health`
+- `stamina`
+- `mana`
+- `oxygen`
+- `signature`
+- `ammo`
+- `damage`
+- `defense`
+- `flatdefense`
+- `critchancemin`
+- `critchancemax`
+- `critdamage`
+- `mining`
+- `miningloot`
+- `woodcutting`
+- `healthregenPercent`
+- `healthregenflat`
+- `staminaregenPercent`
+- `staminaregenflat`
+- `manaregenPercent`
+- `manaregenflat`
+
+If you use non-stat prefixes, resolver routing can miss expected behavior.
+
 ## Current schema
 Use this format:
 
@@ -44,6 +74,14 @@ The amount used by the operation.
   - generated tooltip text
 
 So the mod will not hard-crash from a missing aspect key.
+
+## Preset-added aspects
+Built-in preset identity packs now add extra aspects too, but they still follow the same strict format.
+
+Examples:
+- `darkrpg.damage.defaultprecision`
+- `darkrpg.defense.hardshatteredguard`
+- `darkrpg.health.easyblessedvitality`
 
 ### Example custom aspect `darkrpg.mining.2.json`
 ```json

@@ -50,6 +50,8 @@ They use per-enchantment config values (`minmaxCost`, `costPerLevel`, `costMulti
 
 See: [Enchantments and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Enchantments-and-the-system)
 
+Built-in presets also enforce higher enchant cost floors (500+ base ranges, preset dependent).
+
 ## Properties
 ### `soulID`
 Unique id for this currency.

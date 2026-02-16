@@ -39,12 +39,15 @@ Compatibility read path is still supported:
 
 `MOBS/MOBDATAS/*`
 
+When presets are applied, `MOB` and `MOBS` are replaced from preset files (not compounded/merged).
+
 ## Per-mob definition schema
 ### Example `MOB/MOBDATA/skeleton/MobDefinition.json`
 ```json
 {
   "mobTypeId": "skeleton",
   "displayName": "Skeleton",
+  "followsGlobal": true,
   "soulRewards": {
     "darkrpg.souls": {
       "baseReward": 75.0,
@@ -83,3 +86,4 @@ This includes:
 - If a mob definition has no reward map, defaults are injected.
 - If display name is missing, it is generated from mob type id.
 - Passive mobs are skipped from hostile capture.
+- `followsGlobal=true` means per-mob overrides are ignored and global mob config is used.

@@ -9,6 +9,8 @@ Status Effects are runtime effects that can:
 
 They can be applied by admin command and by enchantments.
 
+Built-in presets now also inject themed status effects (identity packs), on top of defaults.
+
 ## Definition schema
 ### Example `darkrpg.status.VitalityBuff.json`
 ```json
@@ -75,6 +77,16 @@ List of aspect keys to apply through status.
 2. Applies status stat deltas.
 3. Ticks and expires effects.
 4. Applies status-based attribute changes on player entities.
+
+## Preset identity status effects
+Each built-in preset adds themed status definitions to reflect that profile.
+
+Examples:
+- Easy: sustain/comfort effects
+- Default: balanced guard/sunder effects
+- Hard: pressure/armor-break effects
+- MMOStyle: raid focus and raid debuff effects
+- Elden Ring: high-risk offense and severe vulnerability effects
 
 ## Admin command
 Apply a status to a player:

@@ -10,6 +10,8 @@ They are:
 
 Some effects target self, others target enemy on hit.
 
+Built-in presets now add themed enchantments (identity packs) in addition to defaults.
+
 ## Definition schema
 ### Example `darkrpg.enchantment.VitalityWard.json`
 ```json
@@ -70,6 +72,18 @@ Important:
 - This is different from attribute soul cost formula.
 - If an enchantment lists multiple soul currencies, each listed currency pays this computed cost.
 
+## Preset cost floors
+When a built-in preset identity pack is applied, enchantment definitions are normalized with higher base ranges.
+
+Current preset floors (minimum base range target):
+- Easy Default: 520+
+- Default: 560+
+- Hard Default: 650+
+- MMOStyle: 780+
+- Elden Ring: 900+
+
+This keeps enchant progression meaningful and fair relative to each preset profile.
+
 ## Runtime flow
 1. Item metadata enchantments are read from held/active/utility/tools/armor.
 2. Runtime enchant component is synced.
@@ -83,6 +97,14 @@ UI shows:
 - Status effects that enchantment applies
 
 Upgrade button checks max level + affordability before spending.
+
+## Preset identity enchantments
+Each built-in preset adds themed enchantments (examples):
+- Easy: forgiving sustain/opening tools
+- Default: balanced general-use and armor-break tools
+- Hard: stronger pressure with higher costs
+- MMOStyle: raid-oriented support/debuff tools
+- Elden Ring: high-impact expensive souls-like tools
 
 ## Admin commands
 - `/DRPGAdmin applyheldenchant <player> <enchantment> <power>`

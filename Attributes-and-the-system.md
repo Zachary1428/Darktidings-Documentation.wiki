@@ -57,6 +57,15 @@ Currencies required to level this attribute.
 - If `soulCurrency` is missing/invalid, fallback is `darkrpg.souls`.
 - If an attribute key is referenced but does not exist, a generated default is created.
 
+## Preset interaction
+Built-in presets can rebalance attribute caps and soul currency usage globally.
+
+Examples:
+- Easier presets can allow higher caps and lighter scaling.
+- Harder presets can clamp toward tighter caps with stricter economy.
+
+After applying a preset, attributes are reloaded from the selected preset folder data.
+
 ## Attribute soul costs in UI
 Main screen shows costs per currency for:
 - `+1`

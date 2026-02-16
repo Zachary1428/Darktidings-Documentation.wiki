@@ -31,6 +31,29 @@ If your definitions look off after edits, use:
 
 That reloads all definition files and prints a summary.
 
+# Presets (file-oriented)
+Preset source-of-truth is folder based:
+
+`PRESETS/<PresetFolderName>/...`
+
+You can duplicate a preset folder, edit JSON files, and apply it directly.
+
+Important behavior:
+- Applying a preset replaces active managed folders (not merged/compounded).
+- Managed folders are:
+  - `ASPECTS`
+  - `SOULS`
+  - `ATTRIBUTES`
+  - `STAT_EFFECTS`
+  - `ENCHANTMENTS`
+  - `MOBS`
+  - `MOB`
+
+Built-ins can still be applied by key/name, but the folder pipeline is what gets loaded.
+
+Auto example:
+- `PRESETS/ExampleFilePreset` is generated automatically if missing.
+
 # Wiki pages
 - [Aspects and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Aspects-and-the-system)
 - [Attributes and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Attributes-and-the-system)
@@ -38,4 +61,13 @@ That reloads all definition files and prints a summary.
 - [Status Effects and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Status-Effects-and-the-system)
 - [Enchantments and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Enchantments-and-the-system)
 - [Mobs and their systems](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Mobs-and-their-systems)
+- [Presets and config loading](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Presets-and-config-loading)
+
+# Admin commands
+- `/DRPGAdmin reloaddefs`
+- `/DRPGAdmin applypreset <preset>`
+- `/DRPGAdmin listpresets`
+- `/DRPGAdmin applystatuseffect <player> <effect> <power>`
+- `/DRPGAdmin applyheldenchant <player> <enchantment> <power>`
+- `/DRPGAdmin removeheldenchant <player> <enchantment>`
 
