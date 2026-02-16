@@ -19,6 +19,9 @@ These folders are managed by preset apply:
 - `MOBS`
 - `MOB`
 
+Note:
+- `MOB/MOBDATA` and `MOB/MOBVARIATIONS` are both included because `MOB` is managed as a whole.
+
 ## Replace behavior (important)
 Applying a preset does a replace pass:
 1. Clears active managed folders in current mod data.

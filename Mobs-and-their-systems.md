@@ -30,6 +30,14 @@ Capture now comes from 3 paths:
 
 Hostile filtering is done against neutral/passive list.
 
+Passive defaults explicitly include:
+- `lobster/lobsters`
+- `bat/bats`
+- `snail/snails`
+
+Forced-hostile override:
+- `toad/toads`
+
 ## Where mob definitions are saved
 Current write path:
 
@@ -41,6 +49,9 @@ Compatibility read path is still supported:
 
 When presets are applied, `MOB` and `MOBS` are replaced from preset files (not compounded/merged).
 
+Normal runtime capture is incremental:
+- only the touched mob definition is created/updated.
+
 ## Per-mob definition schema
 ### Example `MOB/MOBDATA/skeleton/MobDefinition.json`
 ```json
@@ -48,6 +59,11 @@ When presets are applied, `MOB` and `MOBS` are replaced from preset files (not c
   "mobTypeId": "skeleton",
   "displayName": "Skeleton",
   "followsGlobal": true,
+  "mobTypeVariant": { "key": "darkrpg.variant.normal" },
+  "variationTagChances": {
+    "darkrpg.variant.elite": { "isToggled": true, "value": 0.06 },
+    "darkrpg.variant.boss": { "isToggled": true, "value": 0.01 }
+  },
   "soulRewards": {
     "darkrpg.souls": {
       "baseReward": 75.0,
@@ -70,6 +86,21 @@ When presets are applied, `MOB` and `MOBS` are replaced from preset files (not c
   }
 }
 ```
+
+## Mob variations mini-system
+Variation definitions are under:
+
+`MOB/MOBVARIATIONS/*.json`
+
+Default variation ids:
+- `darkrpg.variant.normal`
+- `darkrpg.variant.elite`
+- `darkrpg.variant.boss`
+
+Base variant forcing by mob type id:
+- contains `elite` => elite
+- contains `boss` or `golem` => boss
+- otherwise normal
 
 ## Global mob config
 Global settings are in:

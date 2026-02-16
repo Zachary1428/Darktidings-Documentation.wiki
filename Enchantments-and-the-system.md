@@ -51,7 +51,7 @@ Built-in presets now add themed enchantments (identity packs) in addition to def
 ```
 
 ## Enchantment cost formula
-Current upgrade cost formula (`EnchantmentUpgradeService`):
+Current upgrade cost formula (`BridgeEnchantmentUpgradeService`):
 
 ```text
 Raw = minCost

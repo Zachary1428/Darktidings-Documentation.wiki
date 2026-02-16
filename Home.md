@@ -54,6 +54,16 @@ Built-ins can still be applied by key/name, but the folder pipeline is what gets
 Auto example:
 - `PRESETS/ExampleFilePreset` is generated automatically if missing.
 
+# Naming conventions (codebase)
+- Bridge runtime classes use `Bridge*` naming (`ABridge*` / `IBridge*` for abstract/interface forms).
+- Backend runtime classes use `DRPG*` naming (`ADRPG*` / `IDRPG*` for abstract/interface forms).
+- Hytale-side package names remain as-is.
+
+# Mob data behavior (important)
+- Runtime hostile capture updates only the matching mob file (`MOB/MOBDATA/<id>/MobDefinition.json`).
+- Reload clears in-memory mob data, then loads from disk.
+- Preset apply is full replace for managed folders.
+
 # Wiki pages
 - [Aspects and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Aspects-and-the-system)
 - [Attributes and the system](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Attributes-and-the-system)
