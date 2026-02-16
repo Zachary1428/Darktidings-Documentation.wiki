@@ -26,8 +26,8 @@ Built-in presets now add themed enchantments (identity packs) in addition to def
   },
   "minmaxCost": {
     "isToggled": true,
-    "minVal": 14.0,
-    "maxVal": 900.0
+    "minVal": 580.0,
+    "maxVal": 1900.0
   },
   "costPerLevel": {
     "isToggled": true,
@@ -83,6 +83,9 @@ Current preset floors (minimum base range target):
 - Elden Ring: 900+
 
 This keeps enchant progression meaningful and fair relative to each preset profile.
+
+Base/default fallback behavior is also clamped higher now:
+- Generated/missing-cost enchant definitions default to 550+ minimum range.
 
 ## Runtime flow
 1. Item metadata enchantments are read from held/active/utility/tools/armor.

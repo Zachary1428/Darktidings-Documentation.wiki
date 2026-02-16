@@ -73,6 +73,18 @@ Main screen shows costs per currency for:
 
 Those come from each soul currency's current dynamic soul cost at the player's current total level.
 
+## Bonus loot related keys (implemented)
+These are actively consumed by runtime systems right now:
+
+- `darkrpg.miningloot`: bonus mining drop proc/quantity behavior
+- `darkrpg.farmingloot`: farming yield multiplier
+- `darkrpg.farmseedchance`: chance to preserve/guarantee seed on mature crop harvest
+- `darkrpg.mobloot`: extra loot on hostile mob kills
+
+Runtime hooks:
+- Block/farming: `HytaleCaptureBlockDamage`
+- Mob kills: `BridgeMobManager.applyMobLootBonus(...)`
+
 ### Example custom attribute `tenebris.megahealth.json`
 ```json
 {

@@ -22,6 +22,13 @@ Soul rewards are resolved from:
 1. Per-mob definition rewards
 2. Global mob scaling config rewards (fallback)
 
+Extra item drops (bonus loot) are also implemented:
+1. Death observer captures killer context.
+2. Mob bridge flow reads `darkrpg.mobloot` (attribute + status modified).
+3. Extra quantity/proc is rolled from the mob drop list and inserted into killer inventory.
+
+So yes, mob bonus loot is live and not just a config placeholder.
+
 ## Hostile mob capture pipeline
 Capture now comes from 3 paths:
 1. AssetMap seed on server/world startup (`WorldNPCSpawn` + `BeaconNPCSpawn`)

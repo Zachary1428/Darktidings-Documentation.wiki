@@ -31,7 +31,20 @@ If your definitions look off after edits, use:
 
 That reloads all definition files and prints a summary.
 
-If you use `org.herolias.DynamicTooltipsLib`, Hytale will throw codec decode errors and politely ruin your day.
+If you use `org.herolias.DynamicTooltipsLib` (dot format) in manifest deps, Hytale will throw codec decode errors and politely ruin your day.
+Use `org.herolias:DynamicTooltipsLib` (`<group>:<name>` format) instead.
+
+# Verified bonus loot status
+Yes, these are implemented in runtime right now:
+- Bonus block drops (mining context)
+- Bonus farming yield + seed preservation/guarantee logic
+- Bonus mob kill drops
+
+Code hooks:
+- Block/farming: `HytaleCaptureBlockDamage`
+- Mob kills: `HytaleDeathObserverSystem -> BridgeMobManager.applyMobLootBonus(...)`
+
+Also yes: default/fallback enchant cost baselines are now 550+ (so we are safely above 500).
 
 # Presets (file-oriented)
 Preset source-of-truth is folder based:
