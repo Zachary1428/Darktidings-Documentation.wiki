@@ -1,4 +1,4 @@
-#Aspects
+# Aspects
 
 ## What are they?
 Aspects are the low-level stat modifiers used by Attributes and Status Effects.  

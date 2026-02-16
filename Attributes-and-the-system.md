@@ -1,4 +1,4 @@
-#Attributes
+# Attributes
 
 ## What are they?
 Attributes are player progression stats.  
