@@ -80,4 +80,10 @@ Auto example:
 - `/DRPGAdmin applystatuseffect <player> <effect> <power>`
 - `/DRPGAdmin applyheldenchant <player> <enchantment> <power>`
 - `/DRPGAdmin removeheldenchant <player> <enchantment>`
+- `/DRPGAdmin currency <player> <soulkey> <amount>` (set)
+- `/DRPGAdmin addcurrency <player> <soulkey> <amount>`
+- `/DRPGAdmin removecurrency <player> <soulkey> <amount>`
+- `/DRPGAdmin attribute <player> <attribute> <amount>` (set)
+- `/DRPGAdmin addattribute <player> <attribute> <amount>`
+- `/DRPGAdmin removeattribute <player> <attribute> <amount>`
 
