@@ -31,21 +31,6 @@ If your definitions look off after edits, use:
 
 That reloads all definition files and prints a summary.
 
-# Tooltips (the hover saga is now real)
-There are now two tooltip paths, and both are intentional:
-
-1. **Custom page tooltip** (`/DRPGTooltip`)
-   - Uses the Darktide custom UI panel.
-   - Good for explicit debugging/inspection.
-2. **Native inventory tooltip** (DynamicTooltipsLib integration)
-   - Shows enchantment lines directly when hovering items in real inventory UI.
-   - This is the one that feels "normal" to players.
-
-Dependency note (important, learned the hard way):
-- Plugin IDs in `manifest.json` must be `group:name`, not dotted package names.
-- Correct optional key is:
-  - `org.herolias:DynamicTooltipsLib`
-
 If you use `org.herolias.DynamicTooltipsLib`, Hytale will throw codec decode errors and politely ruin your day.
 
 # Presets (file-oriented)
