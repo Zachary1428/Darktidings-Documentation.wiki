@@ -44,7 +44,7 @@ Quick guide:
 - `MMOStyle`: long-session grind feel, strong for party/raid style play.
 - `EldenRing`: high-risk, high-pressure souls-like pacing.
 
-## Built-in preset breakdown (human-readable)
+## Built-in preset breakdown
 
 ### EasyDefault
 - Overall feel: relaxed and forgiving.
