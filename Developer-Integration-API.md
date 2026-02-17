@@ -33,6 +33,7 @@ In practice:
 - `Bridge.get().mobs()` for runtime mob-side integration
 - `Bridge.get().stats()` for bridge stat systems
 - `Bridge.get().backend()` to access backend definitions/managers
+- `Bridge.get().integrations()` for integration hooks/events
 
 ## Recommended usage model
 
@@ -48,6 +49,71 @@ Avoid calling startup lifecycle methods from external plugins:
 - `DRPGManager.reloadUPCores(...)`
 
 Those are owned by DarkTidings plugin lifecycle.
+
+## Registering an integration
+
+Integrations should implement `DarktideIntegration` and register through `IntegrationManager`.
+
+```java
+public final class MyIntegration implements DarktideIntegration {
+    @Override
+    public String id() {
+        return "myplugin";
+    }
+
+    @Override
+    public String version() {
+        return "1.0.0";
+    }
+
+    @Override
+    public void onRegister(IntegrationManager manager) {
+        manager.registerEventListener(id(), SoulBalanceChangedEvent.class, event -> {
+            // react to soul changes
+        });
+    }
+}
+```
+
+```java
+Bridge.get().integrations().registerIntegration(new MyIntegration());
+```
+
+## Integration events (emitted by DarkTidings)
+
+Currently emitted events include:
+
+- `PlayerLoadedEvent`
+- `PlayerUnloadedEvent`
+- `SoulBalanceChangedEvent`
+- `AttributeChangedEvent`
+- `PresetAppliedEvent`
+- `DefinitionsReloadedEvent`
+- `StatusEffectAppliedEvent`
+- `StatusEffectRemovedEvent` (includes reason, for example `expired`)
+- `EnchantmentAppliedEvent`
+- `EnchantmentRemovedEvent`
+
+## Integration hooks (pre-action checks)
+
+DarkTidings evaluates hooks before mutating key gameplay actions.
+
+Current hook contexts:
+
+- `SoulSpendHookContext`
+- `SoulRewardHookContext`
+- `AttributeChangeHookContext`
+- `DeathLossHookContext`
+- `PresetApplyHookContext`
+- `StatusApplyHookContext`
+- `StatusRemoveHookContext`
+- `EnchantmentApplyHookContext`
+- `EnchantmentRemoveHookContext`
+
+Hook return behavior:
+
+- return `HookResult.allow()` to continue
+- return `HookResult.deny("reason")` to block the action
 
 ## Common calls
 
@@ -83,6 +149,36 @@ var attrDef = Bridge.get().backend().attributes().getDefinition("darkrpg.health.
 ```java
 String presetSummary = Bridge.get().applyPreset("EldenRing");
 String reloadSummary = Bridge.get().reloadDefinitionFiles();
+```
+
+### Apply or remove a held-item enchantment
+
+```java
+Bridge.get().enchantments().applyEnchantmentToHeldItem(
+        playerComponent,
+        new DRPGEnchantmentRef("darkrpg.enchantment.VanguardSigil"),
+        3.0
+);
+
+Bridge.get().enchantments().removeEnchantmentFromHeldItem(
+        playerComponent,
+        new DRPGEnchantmentRef("darkrpg.enchantment.VanguardSigil")
+);
+```
+
+### Register a hook (example)
+
+```java
+Bridge.get().integrations().registerHook(
+        "myplugin",
+        SoulSpendHookContext.class,
+        context -> {
+            if (context.requestedAmount() > 10000) {
+                return HookResult.deny("Soul spend above policy limit");
+            }
+            return HookResult.allow();
+        }
+);
 ```
 
 ## Startup timing
