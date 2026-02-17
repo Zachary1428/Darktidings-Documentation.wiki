@@ -88,6 +88,7 @@ Auto example:
 - [Mobs and their systems](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Mobs-and-their-systems)
 - [Presets and config loading](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Presets-and-config-loading)
 - [Tooltips and UI flow](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Tooltips-and-UI-flow)
+- [Developer Integration API](https://github.com/Zachary1428/Darktidings-Documentation/wiki/Developer-Integration-API)
 
 # Admin commands
 - `/DRPGAdmin reloaddefs`
