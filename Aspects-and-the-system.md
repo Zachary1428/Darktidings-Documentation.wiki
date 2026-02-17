@@ -33,6 +33,10 @@ Valid statname examples:
 - `staminaregenflat`
 - `manaregenPercent`
 - `manaregenflat`
+- `maxdurability`
+- `mobloot`
+- `farmingloot`
+- `durabilityregen`
 
 If you use non-stat prefixes, resolver routing can miss expected behavior.
 
